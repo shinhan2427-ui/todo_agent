@@ -30,6 +30,10 @@ paths:
               required: [title]
               properties:
                 title: { $ref: "#/components/schemas/Title" }
+                due: { $ref: "#/components/schemas/Due" }
+                priority: { $ref: "#/components/schemas/Priority" }
+                effort: { $ref: "#/components/schemas/Effort" }
+                parentId: { $ref: "#/components/schemas/ParentId" }
       responses:
         "201":
           description: 新建的任务
@@ -37,6 +41,7 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Task" }
         "400": { $ref: "#/components/responses/BadRequest" }
+        "409": { $ref: "#/components/responses/Conflict" }
   /api/tasks/{id}:
     parameters:
       - name: id
@@ -45,7 +50,7 @@ paths:
         schema: { type: string }
     patch:
       operationId: updateTask
-      summary: 修改标题或完成状态
+      summary: 修改标题、完成状态或可选字段；可选字段传 null 表示清除
       requestBody:
         required: true
         content:
@@ -57,6 +62,10 @@ paths:
               properties:
                 title: { $ref: "#/components/schemas/Title" }
                 done: { type: boolean }
+                due: { oneOf: [{ $ref: "#/components/schemas/Due" }, { type: "null" }] }
+                priority: { oneOf: [{ $ref: "#/components/schemas/Priority" }, { type: "null" }] }
+                effort: { oneOf: [{ $ref: "#/components/schemas/Effort" }, { type: "null" }] }
+                parentId: { oneOf: [{ $ref: "#/components/schemas/ParentId" }, { type: "null" }] }
       responses:
         "200":
           description: 更新后的任务
@@ -65,9 +74,10 @@ paths:
               schema: { $ref: "#/components/schemas/Task" }
         "400": { $ref: "#/components/responses/BadRequest" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
     delete:
       operationId: deleteTask
-      summary: 删除一条任务
+      summary: 删除一条任务，连同它的子任务
       responses:
         "204":
           description: 删除成功，响应体为空
@@ -86,6 +96,23 @@ components:
         id: { type: string, format: uuid }
         title: { $ref: "#/components/schemas/Title" }
         done: { type: boolean }
+        due: { $ref: "#/components/schemas/Due" }
+        priority: { $ref: "#/components/schemas/Priority" }
+        effort: { $ref: "#/components/schemas/Effort" }
+        parentId: { $ref: "#/components/schemas/ParentId" }
+    Due:
+      type: string
+      format: date
+      description: 截止日期 YYYY-MM-DD，未设置时省略
+    Priority:
+      type: string
+      enum: [high, medium, low]
+    Effort:
+      type: string
+      enum: [small, medium, large]
+    ParentId:
+      type: string
+      description: 父任务 id。子任务只支持一层：父任务不能本身是子任务，已有子任务的任务不能再挂到别处
     Error:
       type: object
       required: [error]
@@ -94,6 +121,11 @@ components:
   responses:
     BadRequest:
       description: 请求字段无效
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: 与清单现状冲突，如父任务不存在或嵌套超过一层
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }

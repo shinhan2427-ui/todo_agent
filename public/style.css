@@ -197,3 +197,137 @@ textarea {
   color: #95271e;
   margin: 0 0 8px;
 }
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.panel {
+  width: 320px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: white;
+  border-left: 1px solid #e3e6ed;
+}
+.panel h2 {
+  font-size: 16px;
+  margin: 0 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.panel h2 span {
+  font-size: 13px;
+  font-weight: normal;
+  color: #637086;
+}
+.panel h2 em {
+  font-style: normal;
+  color: #b3261e;
+}
+.panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.panel li ul {
+  margin-top: 6px;
+}
+.task {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 6px;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+.task .task {
+  padding: 4px 0;
+}
+.check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid #9aa5ba;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: white;
+}
+.done > .check {
+  background: #2e8b57;
+  border-color: #2e8b57;
+}
+.done > div > .title {
+  color: #8a94a7;
+  text-decoration: line-through;
+}
+.task > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.progress {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #637086;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+.badges:empty {
+  display: none;
+}
+.badge {
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #eef1f7;
+  color: #4a566c;
+}
+.badge.warn {
+  background: #fff1db;
+  color: #8a4b00;
+}
+.badge.danger,
+.badge.priority-high {
+  background: #fde7e5;
+  color: #a3241b;
+}
+.panel details {
+  margin-top: 14px;
+  border-top: 1px solid #edf0f5;
+  padding-top: 10px;
+}
+.panel summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #515c71;
+  margin-bottom: 6px;
+}
+.empty {
+  font-size: 14px;
+  color: #637086;
+  line-height: 1.6;
+}
+@media (max-width: 860px) {
+  .workspace {
+    flex-direction: column-reverse;
+  }
+  .panel {
+    width: auto;
+    max-height: 34dvh;
+    border-left: 0;
+    border-bottom: 1px solid #e3e6ed;
+    padding: 14px 16px;
+  }
+}
